@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Homevalue — House price estimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --ink:#20251f; --muted:#737a70; --line:#e4e7df; --green:#355c45; --pale:#edf2e9; }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f6f2; color:var(--ink); font-family:"DM Sans",sans-serif; }
+    .shell { max-width:1180px; margin:auto; padding:0 36px; }
+    header { height:82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; gap:11px; align-items:center; color:var(--ink); text-decoration:none; font-family:Manrope,sans-serif; font-weight:800; letter-spacing:-.5px; font-size:19px; }
+    .brand-mark { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--green); color:white; }
+    .brand-mark svg { width:19px }
+    .header-note { color:var(--muted); font-size:13px; display:flex; align-items:center; gap:8px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#7a9a71; }
+    main { padding:56px 0 64px; }
+    .intro { max-width:680px; margin-bottom:34px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--green); text-transform:uppercase; letter-spacing:1.4px; font-size:11px; font-weight:700; }
+    h1 { font:700 clamp(34px,5vw,51px)/1.1 Manrope,sans-serif; letter-spacing:-2px; margin:14px 0 12px; }
+    .intro p { color:var(--muted); font-size:16px; line-height:1.65; margin:0; max-width:580px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 350px; gap:22px; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 28px #26331d08; }
+    .form-card { padding:28px 30px 30px; }
+    .section-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:23px; }
+    .section-heading h2 { font:700 17px Manrope,sans-serif; margin:0; letter-spacing:-.35px; }
+    .step { font-size:12px; color:var(--muted); }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:19px 18px; }
+    label { display:block; font-size:12px; font-weight:600; color:#41483f; margin-bottom:8px; }
+    .input-wrap { position:relative; }
+    input, select { width:100%; height:47px; border:1px solid #dfe3db; background:#fff; border-radius:8px; padding:0 13px; color:var(--ink); font:500 14px "DM Sans",sans-serif; outline:none; transition:border .15s,box-shadow .15s; }
+    input:focus,select:focus { border-color:#72917a; box-shadow:0 0 0 3px #355c4514; }
+    input::placeholder { color:#b0b5ac; }
+    .unit { position:absolute; right:13px; top:15px; font-size:12px; color:#93998f; pointer-events:none; }
+    input.has-unit { padding-right:64px; }
+    select { appearance:none; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23737a70' stroke-width='1.5'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }
+    .help { color:#969d93; font-size:11px; margin-top:6px; }
+    .form-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid #edf0ea; margin-top:25px; padding-top:20px; }
+    .privacy { color:#899087; font-size:11px; line-height:1.5; max-width:245px; }
+    button { border:0; background:var(--green); color:white; height:48px; padding:0 21px; border-radius:8px; font:700 13px "DM Sans",sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:background .15s,transform .15s; }
+    button:hover { background:#294a37; transform:translateY(-1px); }
+    button:disabled { cursor:wait; opacity:.75; transform:none; }
+    button svg { width:16px; }
+    .result-card { min-height:353px; padding:27px 25px; background:#283f32; color:white; position:relative; overflow:hidden; }
+    .result-card:after { content:""; position:absolute; width:220px; height:220px; border:1px solid #ffffff0b; border-radius:50%; right:-100px; top:-106px; box-shadow:0 0 0 28px #ffffff07,0 0 0 57px #ffffff05; pointer-events:none; }
+    .result-label { color:#bdcbbd; text-transform:uppercase; font-weight:700; letter-spacing:1.2px; font-size:10px; position:relative; }
+    .result-icon { width:42px; height:42px; border-radius:12px; background:#ffffff16; display:grid; place-items:center; margin:26px 0 16px; position:relative; }
+    .result-icon svg { width:22px; }
+    .result-card h2 { font:700 21px Manrope,sans-serif; margin:0 0 9px; letter-spacing:-.5px; position:relative; }
+    .result-card p { color:#bdcbbd; font-size:13px; line-height:1.6; margin:0; position:relative; }
+    .estimate { display:none; position:relative; margin-top:25px; padding-top:20px; border-top:1px solid #ffffff24; }
+    .estimate-value { font:800 32px Manrope,sans-serif; letter-spacing:-1px; }
+    .estimate-caption { color:#bdcbbd; font-size:11px; margin-top:5px; }
+    .error { display:none; position:relative; margin-top:18px; color:#ffd5cc; font-size:12px; line-height:1.5; }
+    .result-card.ready .estimate { display:block; }
+    .result-card.ready .result-icon { margin-top:21px; }
+    .result-card.ready p { font-size:12px; }
+    .fineprint { color:#989f96; font-size:11px; text-align:center; margin-top:20px; }
+    @media (max-width:800px) { .layout { grid-template-columns:1fr; } .result-card { min-height:270px; } .result-icon { margin-top:19px; } }
+    @media (max-width:560px) { .shell { padding:0 18px; } header { height:70px; } .header-note { font-size:11px; } main { padding:38px 0; } .form-card { padding:22px 18px; } .fields { grid-template-columns:1fr; gap:16px; } .form-footer { align-items:flex-start; flex-direction:column; } button { width:100%; } h1 { letter-spacing:-1.4px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#" aria-label="Homevalue home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span>
+        Homevalue
+      </a>
+      <div class="header-note"><span class="dot"></span> House price estimator</div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="dot"></span> Property insight</div>
+        <h1>What could your home be worth?</h1>
+        <p>Enter a few details about the property to get an estimated value from our house price model.</p>
+      </section>
+      <div class="layout">
+        <form class="card form-card" id="estimate-form">
+          <div class="section-heading"><h2>Tell us about the property</h2><span class="step">8 details</span></div>
+          <div class="fields">
+            <div><label for="area_sqft">Living area</label><div class="input-wrap"><input class="has-unit" id="area_sqft" name="area_sqft" type="number" min="100" max="20000" step="1" placeholder="e.g. 1,850" required><span class="unit">sq ft</span></div><div class="help">Total interior floor area</div></div>
+            <div><label for="bedrooms">Bedrooms</label><select id="bedrooms" name="bedrooms" required><option value="" disabled selected>Select bedrooms</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+            <div><label for="bathrooms">Bathrooms</label><select id="bathrooms" name="bathrooms" required><option value="" disabled selected>Select bathrooms</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+            <div><label for="floors">Number of floors</label><select id="floors" name="floors" required><option value="" disabled selected>Select floors</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div><label for="house_age_years">Property age</label><div class="input-wrap"><input class="has-unit" id="house_age_years" name="house_age_years" type="number" min="0" max="200" step="1" placeholder="e.g. 12" required><span class="unit">years</span></div></div>
+            <div><label for="parking_spaces">Parking spaces</label><select id="parking_spaces" name="parking_spaces" required><option value="" disabled selected>Select spaces</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+            <div><label for="distance_to_city_km">Distance to city center</label><div class="input-wrap"><input class="has-unit" id="distance_to_city_km" name="distance_to_city_km" type="number" min="0" max="500" step="0.1" placeholder="e.g. 8.5" required><span class="unit">km</span></div></div>
+            <div><label for="condition_rating_1_to_5">Property condition</label><select id="condition_rating_1_to_5" name="condition_rating_1_to_5" required><option value="" disabled selected>Choose a rating</option><option value="1">1 — Needs significant work</option><option value="2">2 — Fair</option><option value="3">3 — Good</option><option value="4">4 — Very good</option><option value="5">5 — Excellent</option></select></div>
+          </div>
+          <div class="form-footer"><div class="privacy">Your details are used only to calculate this estimate.</div><button id="submit-button" type="submit">Get my estimate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        </form>
+        <aside class="card result-card" id="result-card" aria-live="polite">
+          <div class="result-label">Your estimate</div>
+          <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/><path d="M8 11h.01M16 11h.01"/></svg></div>
+          <h2 id="result-title">Ready when you are</h2>
+          <p id="result-copy">Complete the property details and your estimated house value will appear here.</p>
+          <div class="estimate"><div class="estimate-value" id="estimate-value">—</div><div class="estimate-caption">Estimated value · USD</div></div>
+          <div class="error" id="error-message"></div>
+        </aside>
+      </div>
+      <div class="fineprint">Estimates are generated by a machine learning model and are for informational purposes.</div>
+    </main>
+  </div>
+  <script>
+    const form = document.getElementById('estimate-form');
+    const card = document.getElementById('result-card');
+    const button = document.getElementById('submit-button');
+    const error = document.getElementById('error-message');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      button.textContent = 'Calculating…';
+      error.style.display = 'none';
+      card.classList.remove('ready');
+      try {
+        const values = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(values)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to calculate an estimate.');
+        document.getElementById('estimate-value').textContent = new Intl.NumberFormat('en-US', {
+          style: 'currency', currency: 'USD', maximumFractionDigits: 0
+        }).format(result.estimated_price);
+        document.getElementById('result-title').textContent = 'Here is your estimate';
+        document.getElementById('result-copy').textContent = 'Based on the property details you provided.';
+        card.classList.add('ready');
+      } catch (err) {
+        error.textContent = err.message;
+        error.style.display = 'block';
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Get my estimate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      }
+    });
+  </script>
+</body>
+</html>
